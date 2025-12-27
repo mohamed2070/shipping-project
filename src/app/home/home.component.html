@@ -1,0 +1,270 @@
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" pAnimateOnScroll enterClass="fadeinup">
+        <div class="rocket-icon">
+            <i class="pi pi-send"></i>
+        </div>
+        <h1 class="hero-title">ROCKET SHIPPING</h1>
+        <p class="hero-subtitle">Your Trusted Friend Along The Trip</p>
+        <div class="hero-description">
+            <p>Integrated Shipping & Freight Forwarding Company</p>
+            <p class="experience-badge">Experience more than 20 years</p>
+        </div>
+        <div class="service-types">
+            <span class="service-badge">AIR Freight</span>
+            <span class="service-badge">SEA Freight</span>
+            <span class="service-badge">Clearance Customs</span>
+            <span class="service-badge">Road Freight</span>
+        </div>
+        <div class="hero-actions">
+            <button pButton label="Our Services" icon="pi pi-arrow-down" (click)="scrollToSection('services')"
+                class="p-button-lg hero-btn-primary"></button>
+            <button pButton label="Contact Us" icon="pi pi-phone" (click)="scrollToSection('contact')"
+                class="p-button-lg p-button-outlined hero-btn-secondary"></button>
+        </div>
+    </div>
+    <div class="scroll-indicator" pAnimateOnScroll enterClass="fadein" enterDelay="1000">
+        <i class="pi pi-angle-double-down"></i>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section" pAnimateOnScroll enterClass="fadeinleft">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">ABOUT US</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="about-content">
+            <p-card class="about-card glass-card">
+                <div class="card-icon">
+                    <i class="pi pi-building"></i>
+                </div>
+                <p class="about-text">
+                    We invest in developing long‐term relationships with our clients; we use our experience to provide
+                    them with the highest quality service at all times. Our clients know well that they can trust us to
+                    do what we say to do, when we say to do it.
+                </p>
+                <p class="about-text">
+                    ROCKET SHIPPING is truly independent – free to seek out the very best routes, rates and services for
+                    our customers. Our experience means that we can select the best modes of transport and routes for
+                    your consignments.
+                </p>
+                <p class="about-text highlight-text">
+                    We're here to deliver your unique and valuable products on time and in the best condition. Rocket
+                    Shipping also offers packaging and storage services to optimize your business.
+                </p>
+            </p-card>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section id="why-choose-us" class="why-section" pAnimateOnScroll enterClass="fadeinup">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">WHY CHOOSE ROCKET SHIPPING</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="features-grid">
+            @for (feature of whyChooseUs(); track feature.title) {
+            <div pAnimateOnScroll enterClass="zoomin">
+                <p-card class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i [class]="feature.icon"></i>
+                    </div>
+                    <h3 class="feature-title">{{ feature.title }}</h3>
+                    <p class="feature-description">{{ feature.description }}</p>
+                </p-card>
+            </div>
+            }
+        </div>
+
+        <div class="mission-vision">
+            <div class="mission-card" pAnimateOnScroll enterClass="fadeinleft">
+                <p-card class="glass-card">
+                    <div class="mv-icon">
+                        <i class="pi pi-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>We have a clear vision for our future in the Logistics Service Industry in the international
+                        market. Pre-shipment planning is a key element of our success and sets us apart from our
+                        competitors.</p>
+                </p-card>
+            </div>
+
+            <div class="vision-card" pAnimateOnScroll enterClass="fadeinright">
+                <p-card class="glass-card">
+                    <div class="mv-icon">
+                        <i class="pi pi-flag"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>Plan, design and execute any single international shipment or an entire project for our clients.
+                        Our Overseas Network Agents and Partners grant our clients a wide range of options.</p>
+                </p-card>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline Section -->
+<section class="timeline-section" pAnimateOnScroll enterClass="fadein">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">LEARN ALONG THE TRIP</h2>
+            <div class="title-underline"></div>
+            <p class="section-subtitle">From origin to destination, we're with you every step</p>
+        </div>
+
+        <div class="timeline-wrapper">
+            <p-timeline [value]="timeline()" layout="horizontal" align="alternate">
+                <ng-template pTemplate="content" let-event>
+                    <p-card class="timeline-card glass-card">
+                        <div class="timeline-icon" [style.background]="event.color">
+                            <i [class]="event.icon"></i>
+                        </div>
+                        <h4>{{ event.title }}</h4>
+                        <p>{{ event.description }}</p>
+                        <span class="timeline-status">{{ event.status }}</span>
+                    </p-card>
+                </ng-template>
+            </p-timeline>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services-section" pAnimateOnScroll enterClass="fadeinup">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">OUR SERVICES</h2>
+            <div class="title-underline"></div>
+            <p class="section-subtitle">Looking for a shipping carrier? Get your delivery anywhere you need fast and on
+                time.</p>
+        </div>
+
+        <div class="services-grid">
+            @for (service of services(); track service.title) {
+            <div pAnimateOnScroll enterClass="flipup">
+                <p-card class="service-card glass-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i [class]="service.icon"></i>
+                        </div>
+                        <h3>{{ service.title }}</h3>
+                    </div>
+                    <p class="service-description">{{ service.description }}</p>
+                    <div class="service-features">
+                        <h4>Services Include:</h4>
+                        <ul>
+                            @for (feature of service.features; track feature) {
+                            <li>
+                                <i class="pi pi-check-circle"></i>
+                                {{ feature }}
+                            </li>
+                            }
+                        </ul>
+                    </div>
+                </p-card>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Quality Section -->
+<section class="quality-section" pAnimateOnScroll enterClass="fadein">
+    <div class="container">
+        <div class="quality-content glass-card">
+            <div class="quality-header">
+                <i class="pi pi-shield"></i>
+                <h2>OUR QUALITY PROMISE</h2>
+            </div>
+            <div class="quality-grid">
+                <div class="quality-item" pAnimateOnScroll enterClass="fadeinleft">
+                    <i class="pi pi-map-marker"></i>
+                    <h3>Destination</h3>
+                    <p>Choose from a wide range of domestic, export and import services. Ship to more than 200
+                        destinations worldwide.</p>
+                </div>
+                <div class="quality-item" pAnimateOnScroll enterClass="fadeinup">
+                    <i class="pi pi-box"></i>
+                    <h3>Your Shipment</h3>
+                    <p>Send your goods worldwide no matter the size. From documents to containers, we handle it all with
+                        utmost care.</p>
+                </div>
+                <div class="quality-item" pAnimateOnScroll enterClass="fadeinright">
+                    <i class="pi pi-clock"></i>
+                    <h3>Timing</h3>
+                    <p>Knowing when your shipment will be delivered is vital. See exactly when your shipment will arrive
+                        for total peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section" pAnimateOnScroll enterClass="fadeinup">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">CONTACT US</h2>
+            <div class="title-underline"></div>
+            <p class="section-subtitle">Get in touch with our team</p>
+        </div>
+
+        <div class="contact-grid">
+            <p-card class="contact-card glass-card" pAnimateOnScroll enterClass="fadeinleft">
+                <div class="contact-icon">
+                    <i class="pi pi-user"></i>
+                </div>
+                <h3>Mr Ibrahem Elkattan</h3>
+                <a href="tel:+201123385101" class="contact-link">
+                    <i class="pi pi-phone"></i>
+                    +201123385101
+                </a>
+            </p-card>
+
+            <p-card class="contact-card glass-card" pAnimateOnScroll enterClass="fadeinup">
+                <div class="contact-icon">
+                    <i class="pi pi-user"></i>
+                </div>
+                <h3>Mr Muhamed Elkady</h3>
+                <a href="tel:+201112002979" class="contact-link">
+                    <i class="pi pi-phone"></i>
+                    +201112002979
+                </a>
+            </p-card>
+
+            <p-card class="contact-card glass-card" pAnimateOnScroll enterClass="fadeinright">
+                <div class="contact-icon">
+                    <i class="pi pi-envelope"></i>
+                </div>
+                <h3>Email Address</h3>
+                <a href="mailto:Operation@rocket-shipping.net" class="contact-link">
+                    <i class="pi pi-send"></i>
+                    Operation@rocket-shipping.net
+                </a>
+            </p-card>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="pi pi-send"></i>
+                <span>ROCKET SHIPPING</span>
+            </div>
+            <p>&copy; 2024 Rocket Shipping. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Scroll to Top -->
+<p-scrollTop [threshold]="100" icon="pi pi-arrow-up"></p-scrollTop>
